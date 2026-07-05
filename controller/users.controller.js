@@ -69,9 +69,16 @@ const updateUser = asyncWrapper(async (req, res, next) => {
   res.status(200).json({ status: httpStatusText.SUCCESS, data: data });
 });
 
+const deleteUser = asyncWrapper(async (req, res, next) => {
+  const data = await usersData.findByIdAndDelete(req.params.userId);
+
+  res.status(200).json({ status: httpStatusText.SUCCESS, data: data });
+});
+
 module.exports = {
   getAllUsers,
   getUser,
   adduser,
   updateUser,
+  deleteUser,
 };

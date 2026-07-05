@@ -27,4 +27,6 @@ router.post("/api/users", valdition, userController.adduser);
 
 router.patch("/api/users/:userId", userController.updateUser);
 
+router.delete("/api/users/:userId", userController.deleteUser);
+
 module.exports = router;
