@@ -6,6 +6,8 @@ const { body } = require("express-validator");
 
 const userController = require("../controller/users.controller");
 
+const verifyToken = require("../middleware/verifyToken.js");
+
 const valdition = [
   body("name")
     .notEmpty()
@@ -19,14 +21,16 @@ const valdition = [
     .withMessage("age must be number"),
 ];
 
-router.get("/api/users", userController.getAllUsers);
+router.get("/", verifyToken, userController.getAllUsers);
 
-router.get("/api/users/:userId", userController.getUser);
+router.get("/:userId", verifyToken, userController.getUser);
 
-router.post("/api/users", valdition, userController.adduser);
+router.post("/", verifyToken, valdition, userController.adduser);
 
-router.patch("/api/users/:userId", userController.updateUser);
+router.patch("/:userId", verifyToken, userController.updateUser);
 
-router.delete("/api/users/:userId", userController.deleteUser);
+router.delete("/:userId", verifyToken, userController.deleteUser);
+
+router.post("/login", userController.loginUser);
 
 module.exports = router;

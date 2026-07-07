@@ -2,15 +2,18 @@ const express = require("express");
 require("dotenv").config();
 const cors = require("cors");
 const mongoose = require("mongoose");
-const router = require("./routes/users.routes");
 const httpStatusText = require("./utils/httpStatusText.js");
+
+const usersRouter = require("./routes/users.routes");
+const courseRouter = require("./routes/course.routes.js");
 
 const app = express();
 
 app.use(express.json());
 app.use(cors());
 
-app.use("/", router);
+app.use("/api/users", usersRouter);
+app.use("/api/courses", courseRouter);
 
 app.use((req, res) => {
   res.status(404).json({
